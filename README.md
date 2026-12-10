@@ -41,7 +41,7 @@ Los productos se cargan en `data.js`.
 
 ## Imágenes
 
-Todavía no hay fotos: mientras falta una, la tienda muestra un recuadro con el nombre. Van en:
+Fotos generadas con Higgsfield (Marketing Studio). Si falta una, la tienda muestra un recuadro con el nombre. Van en:
 
 - `images/productos/<id>.webp`, con el `id` de cada producto de `data.js` (4:5, ~900×1125).
 - `images/categorias/<id>.webp`, una por categoría (carpas, dormir, mochilas, cocina; 4:5).
