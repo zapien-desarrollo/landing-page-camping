@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Producto · Cumbre</title>
+  <meta name="description" content="Demo de ficha de producto de una tienda online de camping hecha por Zapien." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="producto">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+  <div class="demo-bar">
+    Tienda de demostración hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Los productos no están a la venta.
+  </div>
+
+  <p class="promo-bar">Envío gratis desde $150.000. En Mendoza retirás gratis en el local y probás la carpa armada.</p>
+
+  <header class="header">
+    <div class="header__inner">
+      <button class="icon-btn header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <a class="logo" href="index.html" aria-label="Cumbre, inicio">
+        <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 22 14 4l7 10 5-6 12 14z"/><path d="M11 22l7-8"/></svg>
+        Cumbre
+      </a>
+      <nav class="nav" id="menu" aria-label="Categorías">
+        <a href="index.html?cat=carpas#tienda">Carpas</a>
+        <a href="index.html?cat=dormir#tienda">Bolsas y aislantes</a>
+        <a href="index.html?cat=mochilas#tienda">Mochilas</a>
+        <a href="index.html?cat=cocina#tienda">Cocina y luz</a>
+        <a class="nav__sale" href="index.html?cat=ofertas#tienda">Ofertas</a>
+      </nav>
+      <button class="icon-btn cart-btn" type="button" aria-label="Abrir carrito" data-open-cart>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap">
+    <nav class="crumbs" aria-label="Estás en" data-crumbs></nav>
+
+    <article class="pdp" data-pdp>
+      <div class="pdp__media">
+        <img data-pdp-img src="" alt="" width="900" height="1125" />
+        <p class="badge" data-pdp-badge hidden></p>
+      </div>
+
+      <div class="pdp__info">
+        <p class="pdp__cat" data-pdp-cat></p>
+        <h1 class="pdp__title" data-pdp-name></h1>
+        <p class="pdp__sub" data-pdp-sub></p>
+
+        <div class="price price--lg" data-pdp-price></div>
+        <p class="pdp__installments" data-pdp-cuotas></p>
+        <p class="pdp__transfer" data-pdp-transfer></p>
+
+        <div class="termo" data-pdp-termo hidden></div>
+
+        <fieldset class="sizes">
+          <legend data-pdp-opt-name>Opción</legend>
+          <div class="sizes__list" data-pdp-opts></div>
+          <p class="sizes__stock" data-pdp-stock aria-live="polite"></p>
+        </fieldset>
+
+        <div class="pdp__buy">
+          <div class="qty" aria-label="Cantidad">
+            <button type="button" data-qty="-1" aria-label="Restar uno">−</button>
+            <output data-qty-value>1</output>
+            <button type="button" data-qty="1" aria-label="Sumar uno">+</button>
+          </div>
+          <button type="button" class="btn btn--accent btn--grow" data-add>Agregar al carrito</button>
+        </div>
+        <p class="form-error" data-opt-error role="alert" hidden>Elegí una opción para continuar.</p>
+
+        <button type="button" class="btn btn--ghost btn--block" data-ask>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+          ¿Te sirve para tu salida? Preguntale al asistente
+        </button>
+
+        <section class="specs" aria-labelledby="specs-title">
+          <h2 id="specs-title">Ficha técnica</h2>
+          <div data-pdp-specs></div>
+        </section>
+
+        <form class="ship" data-ship>
+          <label for="cp">Calculá el envío</label>
+          <div class="ship__row">
+            <input id="cp" name="cp" inputmode="numeric" autocomplete="postal-code" placeholder="Tu código postal" maxlength="4" />
+            <button type="submit" class="btn btn--outline">Calcular</button>
+          </div>
+          <ul class="ship__options" data-ship-options hidden></ul>
+        </form>
+
+        <section class="pdp__about">
+          <h2>Sobre el producto</h2>
+          <p data-pdp-desc></p>
+          <ul data-pdp-details></ul>
+        </section>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="rel-title">
+      <div class="section__head">
+        <h2 class="title" id="rel-title">Para completar el equipo</h2>
+      </div>
+      <div class="grid" data-relacionados></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Cumbre es una marca ficticia.</p>
+  </footer>
+
+  <div data-shell></div>
+
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

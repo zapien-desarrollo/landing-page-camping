@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cumbre · Equipo de camping desde Mendoza</title>
+  <meta name="description" content="Demo de tienda online de camping hecha por Zapien: arma el equipo según personas, noches y temperatura, termómetro de bolsas de dormir, stock, cuotas, envíos y asistente 24 hs." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="inicio">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+
+  <div class="demo-bar">
+    Tienda de demostración hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Los productos no están a la venta.
+  </div>
+
+  <p class="promo-bar">Envío gratis desde $150.000. En Mendoza retirás gratis en el local y probás la carpa armada.</p>
+
+  <header class="header">
+    <div class="header__inner">
+      <button class="icon-btn header__menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <a class="logo" href="index.html" aria-label="Cumbre, inicio">
+        <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 22 14 4l7 10 5-6 12 14z"/><path d="M11 22l7-8"/></svg>
+        Cumbre
+      </a>
+      <nav class="nav" id="menu" aria-label="Categorías">
+        <a href="index.html?cat=carpas#tienda">Carpas</a>
+        <a href="index.html?cat=dormir#tienda">Bolsas y aislantes</a>
+        <a href="index.html?cat=mochilas#tienda">Mochilas</a>
+        <a href="index.html?cat=cocina#tienda">Cocina y luz</a>
+        <a class="nav__sale" href="index.html?cat=ofertas#tienda">Ofertas</a>
+      </nav>
+      <button class="icon-btn cart-btn" type="button" aria-label="Abrir carrito" data-open-cart>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== HERO: foto a todo el ancho ===== -->
+    <section class="hero" data-media data-name="Carpa armada al atardecer en la cordillera">
+      <img data-fallback src="images/banners/hero.webp" alt="" width="1600" height="900" fetchpriority="high" />
+      <div class="hero__content wrap">
+        <p class="hero__place">Desde Mendoza, para toda la cordillera</p>
+        <h1 class="hero__title">Dormí afuera sin pasar frío.</h1>
+        <p class="hero__lead">Carpas, bolsas de dormir, mochilas y cocina probadas en la montaña. Contanos a dónde vas y te armamos el equipo.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="#salida">Armá tu salida</a>
+          <a class="btn btn--outline-light" href="#tienda">Ver el equipo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORÍAS ===== -->
+    <section class="section wrap" aria-labelledby="cat-title">
+      <div class="section__head">
+        <h2 class="title" id="cat-title">El equipo, por tipo</h2>
+      </div>
+      <div class="cats" data-categorias></div>
+    </section>
+
+    <!-- ===== ARMÁ TU SALIDA ===== -->
+    <section class="section salida" id="salida" aria-labelledby="salida-title">
+      <div class="wrap salida__inner" data-salida>
+        <div class="salida__text">
+          <h2 class="title" id="salida-title">Armá tu salida</h2>
+          <p>Decinos cuántos van, cuántas noches y qué temperatura esperás de noche. Te armamos el equipo completo, con lo justo y nada de más.</p>
+          <div class="salida__inputs">
+            <div class="stepper">
+              <p>Personas</p>
+              <div>
+                <button type="button" data-key="personas" data-step="-1" aria-label="Una persona menos">−</button>
+                <output data-val="personas" aria-live="polite"></output>
+                <button type="button" data-key="personas" data-step="1" aria-label="Una persona más">+</button>
+              </div>
+            </div>
+            <div class="stepper">
+              <p>Noches</p>
+              <div>
+                <button type="button" data-key="noches" data-step="-1" aria-label="Una noche menos">−</button>
+                <output data-val="noches" aria-live="polite"></output>
+                <button type="button" data-key="noches" data-step="1" aria-label="Una noche más">+</button>
+              </div>
+            </div>
+            <div class="stepper">
+              <p>Mínima de noche</p>
+              <div>
+                <button type="button" data-key="temp" data-step="-1" aria-label="5 grados menos">−</button>
+                <output data-val="temp" aria-live="polite"></output>
+                <button type="button" data-key="temp" data-step="1" aria-label="5 grados más">+</button>
+              </div>
+            </div>
+            <div class="toggle" role="group" aria-label="Cómo llegan">
+              <button type="button" data-modo="auto" aria-pressed="true">Llegamos en auto</button>
+              <button type="button" data-modo="caminando" aria-pressed="false">Cargamos todo caminando</button>
+            </div>
+          </div>
+        </div>
+        <div class="kit">
+          <p class="kit__title">Tu equipo</p>
+          <ul class="kit__list" data-kit aria-live="polite"></ul>
+          <div class="kit__foot">
+            <p class="kit__total"><span>Total</span><b data-kit-total></b></p>
+            <p class="kit__note" data-kit-peso></p>
+            <button type="button" class="btn btn--accent btn--block" data-kit-add>Agregar todo al carrito</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MÁS ELEGIDOS ===== -->
+    <section class="section wrap" id="elegidos" aria-labelledby="top-title">
+      <div class="section__head">
+        <h2 class="title" id="top-title">Lo que más se llevan</h2>
+        <a class="link-arrow" href="#tienda">Ver los 12 productos</a>
+      </div>
+      <div class="grid" data-destacados></div>
+    </section>
+
+    <!-- ===== BANNER: LA NOCHE ===== -->
+    <section class="noche" data-media data-name="Carpa iluminada de noche bajo las estrellas">
+      <img data-fallback src="images/banners/noche.webp" alt="" width="1600" height="900" loading="lazy" />
+      <div class="noche__content wrap">
+        <h2 class="noche__title">Elegí la bolsa por la temperatura de la noche, no por la del día.</h2>
+        <p>En la cordillera, una tarde de 25 °C puede terminar en 0 °C. Cada bolsa dice hasta qué temperatura dormís cómodo.</p>
+        <a class="btn btn--light" href="index.html?cat=dormir#tienda">Ver bolsas y aislantes</a>
+      </div>
+    </section>
+
+    <!-- ===== TIENDA ===== -->
+    <section class="section wrap" id="tienda" aria-labelledby="shop-title">
+      <div class="section__head">
+        <h2 class="title" id="shop-title">Todo el equipo</h2>
+        <p class="shop__count" data-count aria-live="polite"></p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar productos">
+        <div class="chips" data-filter-cat>
+          <button type="button" class="chip is-active" data-value="">Todo</button>
+          <button type="button" class="chip" data-value="carpas">Carpas</button>
+          <button type="button" class="chip" data-value="dormir">Bolsas y aislantes</button>
+          <button type="button" class="chip" data-value="mochilas">Mochilas</button>
+          <button type="button" class="chip" data-value="cocina">Cocina y luz</button>
+          <button type="button" class="chip chip--sale" data-value="ofertas">Ofertas</button>
+        </div>
+        <div class="filters__selects">
+          <label class="select">
+            <span>Ordenar</span>
+            <select data-filter-orden>
+              <option value="">Destacados</option>
+              <option value="precio-asc">Menor precio</option>
+              <option value="precio-desc">Mayor precio</option>
+              <option value="peso">Más liviano</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid" data-catalogo></div>
+      <p class="empty" data-empty hidden>No hay productos con esos filtros. <button type="button" class="link-btn" data-clear>Ver todo</button></p>
+    </section>
+
+    <!-- ===== BENEFICIOS ===== -->
+    <section class="perks" aria-label="Por qué comprar en Cumbre">
+      <ul class="perks__list wrap">
+        <li><h3>Probalo armado</h3><p>En el local de Mendoza tenemos las carpas armadas y te enseñamos a armar la tuya.</p></li>
+        <li><h3>6 cuotas sin interés</h3><p>Con Mercado Pago o tarjeta, y 10 % menos pagando por transferencia.</p></li>
+        <li><h3>2 años de garantía</h3><p>En varillas y costuras de todas las carpas. Si algo se rompe, lo arreglamos.</p></li>
+      </ul>
+    </section>
+
+    <!-- ===== RESEÑAS ===== -->
+    <section class="section wrap" aria-labelledby="rev-title">
+      <div class="section__head">
+        <h2 class="title" id="rev-title">Volvieron y nos contaron</h2>
+      </div>
+      <ul class="reviews">
+        <li class="review">
+          <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+          <p>"Puse 2 personas, 3 noches y −5 °C para ir a Vallecitos. Me armó todo y no pasamos frío ni una noche."</p>
+          <p class="review__who">Martín, Carpa Aconcagua 2</p>
+        </li>
+        <li class="review">
+          <p class="review__stars" aria-label="5 de 5 estrellas">★★★★★</p>
+          <p>"Le pregunté al asistente a las 11 de la noche si la bolsa me servía para el Cordón del Plata. Al otro día la retiré en el local."</p>
+          <p class="review__who">Sofía, Bolsa Tupungato 0 °C</p>
+        </li>
+        <li class="review">
+          <p class="review__stars" aria-label="4 de 5 estrellas">★★★★☆</p>
+          <p>"Entramos los tres con los bolsos y quedó lugar. Llegó a Córdoba en 4 días."</p>
+          <p class="review__who">Diego, Carpa Uspallata 3</p>
+        </li>
+      </ul>
+      <p class="reviews__note">Reseñas de ejemplo.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner wrap">
+      <div>
+        <p class="logo">
+          <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 22 14 4l7 10 5-6 12 14z"/><path d="M11 22l7-8"/></svg>
+          Cumbre
+        </p>
+        <p class="footer__text">Equipo de camping y montaña elegido en Mendoza, con local en el centro y envíos a todo el país.</p>
+      </div>
+      <div>
+        <h3>Ayuda</h3>
+        <ul>
+          <li><button type="button" class="link-btn" data-open-chat>Hablar con el asistente</button></li>
+          <li><a href="#" data-demo>Envíos y retiro</a></li>
+          <li><a href="#" data-demo>Cambios y garantía</a></li>
+          <li><a href="#" data-demo>Cómo elegir la bolsa de dormir</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Medios de pago</h3>
+        <ul class="pay-list">
+          <li>Mercado Pago</li>
+          <li>Tarjetas de crédito y débito</li>
+          <li>Transferencia (10 % off)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__credit wrap">Demo de tienda online hecha por <a href="https://zapien-desarrollo.vercel.app" target="_blank" rel="noopener">Zapien</a>. Cumbre es una marca ficticia.</p>
+  </footer>
+
+  <!-- Carrito, asistente y aviso de demo (los arma main.js) -->
+  <div data-shell></div>
+
+  <script src="data.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

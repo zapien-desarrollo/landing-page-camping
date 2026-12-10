@@ -1,0 +1,14 @@
+# Secrets
+.env
+.env.*
+
+# Vercel
+.vercel
+
+# System / editor
+.DS_Store
+node_modules/
+
+# Notas de referencia locales
+*.txt
+.env*
