@@ -379,6 +379,34 @@
     orden.addEventListener('change', apply);
     $('[data-clear]').addEventListener('click', () => { state.cat = ''; apply(); });
     apply();
+
+    // Los links a la tienda (menú, categorías, ofertas) filtran sin recargar la página:
+    // así bajan directo desde donde estás, en vez de volver arriba y bajar de nuevo.
+    const toTienda = (smooth) => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('#tienda').scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'instant' });
+    };
+    const samePage = (url) => url.origin === location.origin &&
+      url.pathname.replace(/index(\.html)?$/, '') === location.pathname.replace(/index(\.html)?$/, '');
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;
+      const url = new URL(a.href, location.href);
+      if (!samePage(url) || url.hash !== '#tienda') return;
+      e.preventDefault();
+      state.cat = url.searchParams.get('cat') || '';
+      history.pushState(null, '', `${location.pathname}${url.search}${url.hash}`);
+      apply();
+      menu?.classList.remove('is-open');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+      toTienda(true);
+    });
+    addEventListener('popstate', () => {
+      state.cat = new URLSearchParams(location.search).get('cat') || '';
+      apply();
+    });
+    // Si llegás desde otra página (por ejemplo, la ficha), aparece directo en la tienda
+    if (location.hash === '#tienda') requestAnimationFrame(() => toTienda(false));
   }
 
   /* ---------- Página: producto ---------- */
