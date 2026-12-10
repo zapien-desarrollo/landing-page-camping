@@ -684,6 +684,7 @@ button { font: inherit; color: inherit; }
   .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav a::after { display: none; }
   .hero { min-height: 0; }
+  .hero > img, .noche > img { object-position: 72% center; }
   .hero::before { background: linear-gradient(180deg, rgba(36, 31, 25, 0.25) 0%, rgba(36, 31, 25, 0.75) 60%); }
   .hero__content { padding-top: 200px; }
   .hero__actions .btn { flex: 1 1 100%; }
