@@ -39,6 +39,9 @@ npx serve .
 
 Los productos se cargan en `data.js`.
 
+Los links del menú y de las categorías (`index.html?cat=…#tienda`) filtran la tienda sin recargar
+la página y bajan directo a ella; desde la ficha, al llegar al inicio aparece directo en la tienda.
+
 ## Imágenes
 
 Fotos generadas con Higgsfield (Marketing Studio). Si falta una, la tienda muestra un recuadro con el nombre. Van en:
